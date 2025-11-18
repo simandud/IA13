@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Propietario - PropiedadesPlus</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🏡 PropiedadesPlus</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <span id="userNameDisplay" class="user-name"></span>
+                <a href="#" onclick="logout()" class="btn-logout">Cerrar Sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <section class="dashboard-section">
+        <div class="container">
+            <h2 class="section-title">Panel de Propietario</h2>
+
+            <div class="dashboard-tabs">
+                <button class="dashboard-tab active" onclick="showDashboardTab('list')">Mis Propiedades</button>
+                <button class="dashboard-tab" onclick="showDashboardTab('add')">Publicar Nueva Propiedad</button>
+            </div>
+
+            <!-- My Properties -->
+            <div id="propertiesList" class="dashboard-content">
+                <h3>Mis Propiedades Publicadas</h3>
+                <div id="ownerPropertiesGrid" class="properties-grid">
+                    <!-- Owner's properties will be loaded here -->
+                </div>
+                <div id="noProperties" class="no-results">
+                    <p>Aún no has publicado ninguna propiedad.</p>
+                    <button class="btn-primary" onclick="showDashboardTab('add')">Publicar Primera Propiedad</button>
+                </div>
+            </div>
+
+            <!-- Add Property Form -->
+            <div id="addPropertyForm" class="dashboard-content" style="display: none;">
+                <h3>Publicar Nueva Propiedad</h3>
+                <form id="propertyForm" class="property-form" onsubmit="handleAddProperty(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Título de la Propiedad *</label>
+                            <input type="text" id="propertyTitle" required placeholder="Ej: Hermosa casa moderna con jardín">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tipo de Propiedad *</label>
+                            <select id="propertyType" required>
+                                <option value="">Seleccionar</option>
+                                <option value="casa">Casa</option>
+                                <option value="apartamento">Apartamento</option>
+                                <option value="comercial">Comercial</option>
+                                <option value="terreno">Terreno</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo de Transacción *</label>
+                            <select id="propertyTransaction" required>
+                                <option value="">Seleccionar</option>
+                                <option value="venta">Venta</option>
+                                <option value="alquiler">Alquiler</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Precio *</label>
+                            <input type="number" id="propertyPrice" required placeholder="100000">
+                        </div>
+                        <div class="form-group">
+                            <label>Área (m²) *</label>
+                            <input type="number" id="propertyArea" required placeholder="150">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Habitaciones *</label>
+                            <input type="number" id="propertyBedrooms" required min="0" value="2">
+                        </div>
+                        <div class="form-group">
+                            <label>Baños *</label>
+                            <input type="number" id="propertyBathrooms" required min="0" value="2">
+                        </div>
+                        <div class="form-group">
+                            <label>Estacionamientos</label>
+                            <input type="number" id="propertyParking" min="0" value="1">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>Ubicación *</label>
+                            <input type="text" id="propertyLocation" required placeholder="Ciudad, Barrio, Calle">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Latitud (para mapa)</label>
+                            <input type="number" id="propertyLat" step="any" placeholder="Ej: 19.4326">
+                        </div>
+                        <div class="form-group">
+                            <label>Longitud (para mapa)</label>
+                            <input type="number" id="propertyLng" step="any" placeholder="Ej: -99.1332">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>Descripción *</label>
+                            <textarea id="propertyDescription" required rows="5" placeholder="Describe tu propiedad en detalle..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>URLs de Imágenes (separadas por coma)</label>
+                            <textarea id="propertyImages" rows="3" placeholder="https://imagen1.jpg, https://imagen2.jpg, https://imagen3.jpg"></textarea>
+                            <small>Puedes usar URLs de imágenes de servicios como Unsplash, Pexels, etc.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>Características Adicionales (separadas por coma)</label>
+                            <input type="text" id="propertyFeatures" placeholder="Piscina, Jardín, Terraza, Amueblado, Seguridad 24/7">
+                        </div>
+                    </div>
+
+                    <div id="formError" class="error-message"></div>
+                    <div id="formSuccess" class="success-message" style="display: none;">
+                        ✓ Propiedad publicada exitosamente!
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Publicar Propiedad</button>
+                        <button type="button" class="btn-secondary" onclick="document.getElementById('propertyForm').reset()">Limpiar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 PropiedadesPlus. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="database.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
