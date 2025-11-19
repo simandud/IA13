@@ -1,214 +1,254 @@
-// ===== Database Management using localStorage =====
+// ===== AIESEC NGO Database Management using localStorage =====
 
-class Database {
+class AiesecDatabase {
     constructor() {
         this.init();
     }
 
     init() {
         // Initialize database with sample data if empty
-        if (!localStorage.getItem('properties')) {
-            this.initSampleData();
+        if (!localStorage.getItem('causes')) {
+            this.initSampleCauses();
         }
-        if (!localStorage.getItem('users')) {
-            localStorage.setItem('users', JSON.stringify([]));
+        if (!localStorage.getItem('events')) {
+            this.initSampleEvents();
+        }
+        if (!localStorage.getItem('volunteers')) {
+            localStorage.setItem('volunteers', JSON.stringify([]));
+        }
+        if (!localStorage.getItem('registrations')) {
+            localStorage.setItem('registrations', JSON.stringify([]));
+        }
+        if (!localStorage.getItem('contacts')) {
+            localStorage.setItem('contacts', JSON.stringify([]));
         }
     }
 
-    initSampleData() {
-        const sampleProperties = [
+    initSampleCauses() {
+        const sampleCauses = [
             {
                 id: '1',
-                title: 'Hermosa Casa Moderna con Jardín',
-                type: 'casa',
-                transaction: 'venta',
-                price: 250000,
-                area: 180,
-                bedrooms: 3,
-                bathrooms: 2,
-                parking: 2,
-                location: 'Ciudad de México, Polanco',
-                lat: 19.4326,
-                lng: -99.1332,
-                description: 'Espectacular casa moderna de 3 plantas con amplios espacios, acabados de primera calidad, cocina integral, jardín amplio y terraza. Ubicada en zona residencial exclusiva con seguridad 24/7.',
-                images: [
-                    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800',
-                    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800',
-                    'https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800'
-                ],
-                features: ['Jardín', 'Terraza', 'Seguridad 24/7', 'Cocina Integral', 'Estacionamiento'],
-                ownerId: 'demo',
-                ownerName: 'Juan Pérez',
-                ownerEmail: 'juan@example.com',
-                ownerPhone: '+52 555 123 4567',
+                title: 'Educación para Todos',
+                category: 'educacion',
+                description: 'Llevando educación de calidad a comunidades vulnerables. Ayudamos a niños y jóvenes a acceder a recursos educativos y mentorías.',
+                image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800',
+                participants: 245,
+                goal: 500,
+                progress: 49,
+                location: 'Global',
                 createdAt: new Date().toISOString()
             },
             {
                 id: '2',
-                title: 'Apartamento Céntrico Amueblado',
-                type: 'apartamento',
-                transaction: 'alquiler',
-                price: 1200,
-                area: 85,
-                bedrooms: 2,
-                bathrooms: 1,
-                parking: 1,
-                location: 'Guadalajara, Centro',
-                lat: 20.6597,
-                lng: -103.3496,
-                description: 'Acogedor apartamento completamente amueblado en el corazón de la ciudad. Incluye todos los servicios, ideal para profesionales o estudiantes. Cerca de transporte público y centros comerciales.',
-                images: [
-                    'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800',
-                    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800',
-                    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800'
-                ],
-                features: ['Amueblado', 'Servicios Incluidos', 'Transporte Cercano', 'Gimnasio', 'Elevador'],
-                ownerId: 'demo',
-                ownerName: 'María García',
-                ownerEmail: 'maria@example.com',
-                ownerPhone: '+52 555 234 5678',
+                title: 'Reforestación Amazónica',
+                category: 'medio-ambiente',
+                description: 'Protegiendo y restaurando los bosques amazónicos. Plantamos árboles y educamos sobre la importancia de la conservación.',
+                image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800',
+                participants: 180,
+                goal: 300,
+                progress: 60,
+                location: 'Brasil, Colombia, Perú',
                 createdAt: new Date().toISOString()
             },
             {
                 id: '3',
-                title: 'Local Comercial en Zona Premium',
-                type: 'comercial',
-                transaction: 'alquiler',
-                price: 3500,
-                area: 120,
-                bedrooms: 0,
-                bathrooms: 2,
-                parking: 3,
-                location: 'Monterrey, San Pedro',
-                lat: 25.6866,
-                lng: -100.3161,
-                description: 'Excelente local comercial en zona de alto tráfico. Ideal para restaurante, oficina o tienda. Incluye estacionamiento privado, dos baños y área de bodega.',
-                images: [
-                    'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800',
-                    'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800',
-                    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800'
-                ],
-                features: ['Zona Premium', 'Alto Tráfico', 'Estacionamiento', 'Bodega', 'Dos Baños'],
-                ownerId: 'demo',
-                ownerName: 'Carlos Rodríguez',
-                ownerEmail: 'carlos@example.com',
-                ownerPhone: '+52 555 345 6789',
+                title: 'Salud Comunitaria',
+                category: 'salud',
+                description: 'Brindando atención médica básica y educación en salud a comunidades rurales sin acceso a servicios médicos.',
+                image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800',
+                participants: 156,
+                goal: 400,
+                progress: 39,
+                location: 'América Latina',
                 createdAt: new Date().toISOString()
             },
             {
                 id: '4',
-                title: 'Casa de Playa con Vista al Mar',
-                type: 'casa',
-                transaction: 'venta',
-                price: 450000,
-                area: 220,
-                bedrooms: 4,
-                bathrooms: 3,
-                parking: 2,
-                location: 'Cancún, Zona Hotelera',
-                lat: 21.1619,
-                lng: -86.8515,
-                description: 'Increíble casa frente al mar con 4 habitaciones, piscina privada, terraza con vista panorámica al Caribe. Perfecta para vivir o como inversión turística.',
-                images: [
-                    'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800',
-                    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800',
-                    'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800'
-                ],
-                features: ['Vista al Mar', 'Piscina', 'Terraza', 'Playa Privada', 'Acabados de Lujo'],
-                ownerId: 'demo',
-                ownerName: 'Ana Martínez',
-                ownerEmail: 'ana@example.com',
-                ownerPhone: '+52 555 456 7890',
+                title: 'Desarrollo de Liderazgo Juvenil',
+                category: 'comunidad',
+                description: 'Empoderando a jóvenes líderes a través de programas de capacitación y desarrollo de habilidades.',
+                image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800',
+                participants: 320,
+                goal: 500,
+                progress: 64,
+                location: 'Global',
                 createdAt: new Date().toISOString()
             },
             {
                 id: '5',
-                title: 'Departamento Moderno con Amenidades',
-                type: 'apartamento',
-                transaction: 'venta',
-                price: 180000,
-                area: 95,
-                bedrooms: 2,
-                bathrooms: 2,
-                parking: 1,
-                location: 'Puebla, Angelópolis',
-                lat: 19.0414,
-                lng: -98.2063,
-                description: 'Moderno departamento en torre exclusiva con gimnasio, alberca, salón de eventos y seguridad 24/7. Excelente ubicación cerca de centros comerciales y escuelas.',
-                images: [
-                    'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800',
-                    'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=800',
-                    'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800'
-                ],
-                features: ['Gimnasio', 'Alberca', 'Seguridad 24/7', 'Salón de Eventos', 'Roof Garden'],
-                ownerId: 'demo',
-                ownerName: 'Luis Hernández',
-                ownerEmail: 'luis@example.com',
-                ownerPhone: '+52 555 567 8901',
+                title: 'Agua Limpia para Todos',
+                category: 'medio-ambiente',
+                description: 'Instalando sistemas de purificación de agua en comunidades que carecen de acceso a agua potable segura.',
+                image: 'https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=800',
+                participants: 198,
+                goal: 350,
+                progress: 56,
+                location: 'África y Asia',
                 createdAt: new Date().toISOString()
             },
             {
                 id: '6',
-                title: 'Terreno Comercial en Avenida Principal',
-                type: 'terreno',
-                transaction: 'venta',
-                price: 350000,
-                area: 500,
-                bedrooms: 0,
-                bathrooms: 0,
-                parking: 0,
-                location: 'Querétaro, Centro Sur',
-                lat: 20.5888,
-                lng: -100.3899,
-                description: 'Excelente terreno comercial de 500m² sobre avenida principal. Ideal para desarrollo comercial o residencial. Cuenta con todos los servicios.',
-                images: [
-                    'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800',
-                    'https://images.unsplash.com/photo-1464146072230-91cabc968266?w=800',
-                    'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800'
-                ],
-                features: ['Avenida Principal', 'Todos los Servicios', 'Uso Comercial', 'Zonificación Mixta'],
-                ownerId: 'demo',
-                ownerName: 'Roberto Sánchez',
-                ownerEmail: 'roberto@example.com',
-                ownerPhone: '+52 555 678 9012',
+                title: 'Igualdad de Género',
+                category: 'comunidad',
+                description: 'Promoviendo la igualdad de género y el empoderamiento de mujeres en el ámbito laboral y educativo.',
+                image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800',
+                participants: 267,
+                goal: 400,
+                progress: 67,
+                location: 'Global',
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: '7',
+                title: 'Alfabetización Digital',
+                category: 'educacion',
+                description: 'Enseñando habilidades digitales esenciales a comunidades marginadas para reducir la brecha tecnológica.',
+                image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800',
+                participants: 143,
+                goal: 300,
+                progress: 48,
+                location: 'Latinoamérica',
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: '8',
+                title: 'Nutrición Infantil',
+                category: 'salud',
+                description: 'Combatiendo la desnutrición infantil mediante programas de alimentación y educación nutricional.',
+                image: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800',
+                participants: 211,
+                goal: 450,
+                progress: 47,
+                location: 'América Central',
                 createdAt: new Date().toISOString()
             }
         ];
 
-        localStorage.setItem('properties', JSON.stringify(sampleProperties));
+        localStorage.setItem('causes', JSON.stringify(sampleCauses));
     }
 
-    // User methods
-    createUser(userData) {
-        const users = this.getUsers();
-        const existingUser = users.find(u => u.email === userData.email);
+    initSampleEvents() {
+        const sampleEvents = [
+            {
+                id: '1',
+                title: 'Cumbre de Liderazgo Juvenil 2025',
+                date: '2025-03-15',
+                time: '09:00',
+                location: 'Ciudad de México, México',
+                description: 'Únete a líderes jóvenes de todo el mundo en esta cumbre de tres días sobre desarrollo sostenible y liderazgo social.',
+                image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800',
+                category: 'conferencia',
+                spots: 200,
+                registered: 87,
+                virtual: false,
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: '2',
+                title: 'Taller de Emprendimiento Social',
+                date: '2025-02-20',
+                time: '14:00',
+                location: 'Online',
+                description: 'Aprende a crear empresas con impacto social positivo. Mentorías con emprendedores exitosos.',
+                image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800',
+                category: 'taller',
+                spots: 100,
+                registered: 45,
+                virtual: true,
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: '3',
+                title: 'Maratón de Voluntariado Global',
+                date: '2025-04-22',
+                time: '08:00',
+                location: 'Múltiples Ciudades',
+                description: 'Un día dedicado a hacer la diferencia en tu comunidad local. Actividades en más de 100 ciudades.',
+                image: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800',
+                category: 'voluntariado',
+                spots: 5000,
+                registered: 2341,
+                virtual: false,
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: '4',
+                title: 'Webinar: ODS y Juventud',
+                date: '2025-02-10',
+                time: '18:00',
+                location: 'Online',
+                description: 'Descubre cómo los jóvenes están contribuyendo a los Objetivos de Desarrollo Sostenible de la ONU.',
+                image: 'https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=800',
+                category: 'webinar',
+                spots: 500,
+                registered: 312,
+                virtual: true,
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: '5',
+                title: 'Hackathon para el Bien Social',
+                date: '2025-03-08',
+                time: '10:00',
+                location: 'Bogotá, Colombia',
+                description: '48 horas creando soluciones tecnológicas para desafíos sociales. Premios y mentorías incluidos.',
+                image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800',
+                category: 'hackathon',
+                spots: 150,
+                registered: 89,
+                virtual: false,
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: '6',
+                title: 'Feria de Intercambio Cultural',
+                date: '2025-05-01',
+                time: '11:00',
+                location: 'Buenos Aires, Argentina',
+                description: 'Celebra la diversidad cultural con actividades, comida y presentaciones de todo el mundo.',
+                image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=800',
+                category: 'festival',
+                spots: 300,
+                registered: 156,
+                virtual: false,
+                createdAt: new Date().toISOString()
+            }
+        ];
 
-        if (existingUser) {
+        localStorage.setItem('events', JSON.stringify(sampleEvents));
+    }
+
+    // Volunteer/User methods
+    registerVolunteer(volunteerData) {
+        const volunteers = this.getVolunteers();
+        const existingVolunteer = volunteers.find(v => v.email === volunteerData.email);
+
+        if (existingVolunteer) {
             return { success: false, message: 'Este email ya está registrado' };
         }
 
-        const newUser = {
+        const newVolunteer = {
             id: Date.now().toString(),
-            name: userData.name,
-            email: userData.email,
-            phone: userData.phone,
-            password: userData.password, // In production, this should be hashed
+            ...volunteerData,
             createdAt: new Date().toISOString()
         };
 
-        users.push(newUser);
-        localStorage.setItem('users', JSON.stringify(users));
-        return { success: true, user: newUser };
+        volunteers.push(newVolunteer);
+        localStorage.setItem('volunteers', JSON.stringify(volunteers));
+
+        // Auto-login
+        localStorage.setItem('currentUser', JSON.stringify(newVolunteer));
+
+        return { success: true, volunteer: newVolunteer };
     }
 
-    authenticateUser(email, password) {
-        const users = this.getUsers();
-        const user = users.find(u => u.email === email && u.password === password);
+    authenticateVolunteer(email, password) {
+        const volunteers = this.getVolunteers();
+        const volunteer = volunteers.find(v => v.email === email && v.password === password);
 
-        if (user) {
-            // Store current session
-            localStorage.setItem('currentUser', JSON.stringify(user));
-            return { success: true, user };
+        if (volunteer) {
+            localStorage.setItem('currentUser', JSON.stringify(volunteer));
+            return { success: true, volunteer };
         }
 
         return { success: false, message: 'Email o contraseña incorrectos' };
@@ -223,98 +263,128 @@ class Database {
         localStorage.removeItem('currentUser');
     }
 
-    getUsers() {
-        const usersStr = localStorage.getItem('users');
-        return usersStr ? JSON.parse(usersStr) : [];
+    getVolunteers() {
+        const volunteersStr = localStorage.getItem('volunteers');
+        return volunteersStr ? JSON.parse(volunteersStr) : [];
     }
 
-    // Property methods
-    createProperty(propertyData, user) {
-        const properties = this.getProperties();
+    // Cause methods
+    getCauses() {
+        const causesStr = localStorage.getItem('causes');
+        return causesStr ? JSON.parse(causesStr) : [];
+    }
 
-        const newProperty = {
+    getCauseById(id) {
+        const causes = this.getCauses();
+        return causes.find(c => c.id === id);
+    }
+
+    getCausesByCategory(category) {
+        const causes = this.getCauses();
+        if (category === 'all') return causes;
+        return causes.filter(c => c.category === category);
+    }
+
+    joinCause(causeId, userId) {
+        const registrations = this.getRegistrations();
+        const existing = registrations.find(r => r.causeId === causeId && r.userId === userId);
+
+        if (existing) {
+            return { success: false, message: 'Ya estás registrado en esta causa' };
+        }
+
+        const registration = {
             id: Date.now().toString(),
-            ...propertyData,
-            ownerId: user.id,
-            ownerName: user.name,
-            ownerEmail: user.email,
-            ownerPhone: user.phone,
+            causeId,
+            userId,
+            registeredAt: new Date().toISOString()
+        };
+
+        registrations.push(registration);
+        localStorage.setItem('registrations', JSON.stringify(registrations));
+
+        // Update cause participants
+        const causes = this.getCauses();
+        const cause = causes.find(c => c.id === causeId);
+        if (cause) {
+            cause.participants += 1;
+            cause.progress = Math.round((cause.participants / cause.goal) * 100);
+            localStorage.setItem('causes', JSON.stringify(causes));
+        }
+
+        return { success: true, registration };
+    }
+
+    // Event methods
+    getEvents() {
+        const eventsStr = localStorage.getItem('events');
+        return eventsStr ? JSON.parse(eventsStr) : [];
+    }
+
+    getEventById(id) {
+        const events = this.getEvents();
+        return events.find(e => e.id === id);
+    }
+
+    registerForEvent(eventId, userId, userData) {
+        const registrations = this.getRegistrations();
+        const existing = registrations.find(r => r.eventId === eventId && r.userId === userId);
+
+        if (existing) {
+            return { success: false, message: 'Ya estás registrado en este evento' };
+        }
+
+        const registration = {
+            id: Date.now().toString(),
+            eventId,
+            userId,
+            ...userData,
+            registeredAt: new Date().toISOString()
+        };
+
+        registrations.push(registration);
+        localStorage.setItem('registrations', JSON.stringify(registrations));
+
+        // Update event registered count
+        const events = this.getEvents();
+        const event = events.find(e => e.id === eventId);
+        if (event) {
+            event.registered += 1;
+            localStorage.setItem('events', JSON.stringify(events));
+        }
+
+        return { success: true, registration };
+    }
+
+    getRegistrations() {
+        const registrationsStr = localStorage.getItem('registrations');
+        return registrationsStr ? JSON.parse(registrationsStr) : [];
+    }
+
+    getUserRegistrations(userId) {
+        const registrations = this.getRegistrations();
+        return registrations.filter(r => r.userId === userId);
+    }
+
+    // Contact methods
+    saveContact(contactData) {
+        const contacts = this.getContacts();
+        const newContact = {
+            id: Date.now().toString(),
+            ...contactData,
             createdAt: new Date().toISOString()
         };
 
-        properties.push(newProperty);
-        localStorage.setItem('properties', JSON.stringify(properties));
-        return { success: true, property: newProperty };
+        contacts.push(newContact);
+        localStorage.setItem('contacts', JSON.stringify(contacts));
+        return { success: true, contact: newContact };
     }
 
-    getProperties() {
-        const propertiesStr = localStorage.getItem('properties');
-        return propertiesStr ? JSON.parse(propertiesStr) : [];
-    }
-
-    getPropertyById(id) {
-        const properties = this.getProperties();
-        return properties.find(p => p.id === id);
-    }
-
-    getPropertiesByOwner(ownerId) {
-        const properties = this.getProperties();
-        return properties.filter(p => p.ownerId === ownerId);
-    }
-
-    updateProperty(id, updates) {
-        const properties = this.getProperties();
-        const index = properties.findIndex(p => p.id === id);
-
-        if (index !== -1) {
-            properties[index] = { ...properties[index], ...updates };
-            localStorage.setItem('properties', JSON.stringify(properties));
-            return { success: true, property: properties[index] };
-        }
-
-        return { success: false, message: 'Propiedad no encontrada' };
-    }
-
-    deleteProperty(id) {
-        const properties = this.getProperties();
-        const filtered = properties.filter(p => p.id !== id);
-
-        if (filtered.length < properties.length) {
-            localStorage.setItem('properties', JSON.stringify(filtered));
-            return { success: true };
-        }
-
-        return { success: false, message: 'Propiedad no encontrada' };
-    }
-
-    searchProperties(filters) {
-        let properties = this.getProperties();
-
-        if (filters.location) {
-            properties = properties.filter(p =>
-                p.location.toLowerCase().includes(filters.location.toLowerCase())
-            );
-        }
-
-        if (filters.type) {
-            properties = properties.filter(p => p.type === filters.type);
-        }
-
-        if (filters.transaction) {
-            properties = properties.filter(p => p.transaction === filters.transaction);
-        }
-
-        if (filters.minPrice) {
-            properties = properties.filter(p => p.price >= parseFloat(filters.minPrice));
-        }
-
-        if (filters.maxPrice) {
-            properties = properties.filter(p => p.price <= parseFloat(filters.maxPrice));
-        }
-
-        return properties;
+    getContacts() {
+        const contactsStr = localStorage.getItem('contacts');
+        return contactsStr ? JSON.parse(contactsStr) : [];
     }
 }
 
 // Initialize database
-const db = new Database();
+const db = new AiesecDatabase();

@@ -3,101 +3,313 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portal inmobiliario - Encuentra tu propiedad ideal para compra o alquiler">
-    <meta name="keywords" content="propiedades, venta, alquiler, casas, apartamentos, inmuebles">
-    <title>PropiedadesPlus - Tu Portal Inmobiliario</title>
+    <meta name="description" content="AIESEC - Organización sin fines de lucro dedicada a crear impacto social positivo. Únete a nuestras causas y eventos para hacer la diferencia.">
+    <meta name="keywords" content="AIESEC, ONG, causas sociales, voluntariado, eventos, impacto social">
+    <meta name="author" content="AIESEC">
+    <meta property="og:title" content="AIESEC - Creando Impacto Social">
+    <meta property="og:description" content="Únete a AIESEC y participa en causas sociales que transforman vidas">
+    <meta property="og:type" content="website">
+    <title>AIESEC - Creando Impacto Social Positivo</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <div class="container">
-            <div class="nav-brand">
-                <h1>🏡 PropiedadesPlus</h1>
-            </div>
-            <div class="nav-links">
-                <a href="index.html">Inicio</a>
-                <a href="#propiedades">Propiedades</a>
-                <a href="#testimonios">Testimonios</a>
-                <a href="login.html" class="btn-login">Publicar Propiedad</a>
+            <div class="nav-content">
+                <div class="logo">
+                    <h1>AIESEC</h1>
+                    <span class="logo-tagline">Impacto Global</span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero" class="nav-link active">Inicio</a></li>
+                    <li><a href="#causes" class="nav-link">Causas</a></li>
+                    <li><a href="#events" class="nav-link">Eventos</a></li>
+                    <li><a href="#about" class="nav-link">Nosotros</a></li>
+                    <li><a href="#contact" class="nav-link">Contacto</a></li>
+                    <li><a href="login.html" class="nav-link btn-nav">Iniciar Sesión</a></li>
+                </ul>
+                <button class="mobile-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-overlay">
-            <div class="container">
-                <h2 class="hero-title">Encuentra Tu Hogar Perfecto</h2>
-                <p class="hero-subtitle">Miles de propiedades disponibles para compra y alquiler</p>
+    <section class="hero" id="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title animate-fade-in">Transformando el Mundo</h2>
+                <h3 class="hero-subtitle animate-fade-in-delay">Una Causa a la Vez</h3>
+                <p class="hero-description animate-fade-in-delay-2">
+                    AIESEC conecta a personas apasionadas con causas que importan.
+                    Únete a nosotros y sé parte del cambio que quieres ver en el mundo.
+                </p>
+                <div class="hero-buttons animate-fade-in-delay-3">
+                    <a href="#causes" class="btn btn-primary btn-large">Explorar Causas</a>
+                    <a href="#register" class="btn btn-secondary btn-large">Registrarse</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h4 class="stat-number" data-target="5000">0</h4>
+                        <p class="stat-label">Voluntarios</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4 class="stat-number" data-target="150">0</h4>
+                        <p class="stat-label">Causas Activas</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4 class="stat-number" data-target="45">0</h4>
+                        <p class="stat-label">Países</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
 
-                <!-- Search Bar -->
-                <div class="search-container">
-                    <div class="search-bar">
-                        <input type="text" id="searchLocation" placeholder="Ubicación (ciudad, barrio...)">
-                        <select id="filterType">
-                            <option value="">Tipo de Propiedad</option>
-                            <option value="casa">Casa</option>
-                            <option value="apartamento">Apartamento</option>
-                            <option value="comercial">Comercial</option>
-                            <option value="terreno">Terreno</option>
-                        </select>
-                        <select id="filterTransaction">
-                            <option value="">Venta/Alquiler</option>
-                            <option value="venta">Venta</option>
-                            <option value="alquiler">Alquiler</option>
-                        </select>
-                        <input type="number" id="filterMinPrice" placeholder="Precio mín.">
-                        <input type="number" id="filterMaxPrice" placeholder="Precio máx.">
-                        <button class="btn-search" onclick="applyFilters()">Buscar</button>
+    <!-- Causes Section -->
+    <section class="section causes-section" id="causes">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nuestras Causas</h2>
+                <p class="section-subtitle">Descubre las causas sociales en las que puedes participar</p>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">Todas</button>
+                <button class="filter-tab" data-filter="educacion">Educación</button>
+                <button class="filter-tab" data-filter="medio-ambiente">Medio Ambiente</button>
+                <button class="filter-tab" data-filter="salud">Salud</button>
+                <button class="filter-tab" data-filter="comunidad">Comunidad</button>
+            </div>
+
+            <div class="causes-grid" id="causesGrid">
+                <!-- Causes will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="section events-section" id="events">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Próximos Eventos</h2>
+                <p class="section-subtitle">Participa en nuestros eventos y haz la diferencia</p>
+            </div>
+
+            <div class="events-grid" id="eventsGrid">
+                <!-- Events will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">Sobre AIESEC</h2>
+                    <div class="about-description">
+                        <p>
+                            AIESEC es la organización sin fines de lucro líder mundial en desarrollo de
+                            liderazgo juvenil. Desde 1948, hemos estado activando el potencial de liderazgo
+                            de los jóvenes para crear un impacto positivo en la sociedad.
+                        </p>
+                        <p>
+                            Nuestra misión es crear experiencias de liderazgo transformadoras que permitan
+                            a los jóvenes descubrir y desarrollar su potencial para generar un impacto
+                            positivo en el mundo.
+                        </p>
+                    </div>
+
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <div class="value-icon">🎯</div>
+                            <h3>Misión</h3>
+                            <p>Desarrollar líderes jóvenes que generen un impacto positivo en el mundo</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">👁️</div>
+                            <h3>Visión</h3>
+                            <p>Paz y realización del potencial humano a través del liderazgo juvenil</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">💎</div>
+                            <h3>Valores</h3>
+                            <p>Activando liderazgo, demostrando integridad, actuando sustentablemente</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Map Section -->
-    <section class="map-section">
+    <!-- Registration Section -->
+    <section class="section register-section" id="register">
         <div class="container">
-            <h3 class="section-title">Explora en el Mapa</h3>
-            <div id="map" class="interactive-map"></div>
+            <div class="register-content">
+                <div class="register-info">
+                    <h2 class="section-title">Únete a Nosotros</h2>
+                    <p>Regístrate para recibir actualizaciones sobre nuestras causas y eventos</p>
+                    <ul class="benefits-list">
+                        <li>✓ Acceso a eventos exclusivos</li>
+                        <li>✓ Oportunidades de voluntariado</li>
+                        <li>✓ Certificados de participación</li>
+                        <li>✓ Networking global</li>
+                        <li>✓ Desarrollo de habilidades</li>
+                    </ul>
+                </div>
+                <div class="register-form-container">
+                    <form class="register-form" id="registerForm">
+                        <h3>Crear Cuenta</h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">Nombre</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Apellido</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Teléfono</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="country">País</label>
+                            <select id="country" name="country" required>
+                                <option value="">Selecciona un país</option>
+                                <option value="argentina">Argentina</option>
+                                <option value="bolivia">Bolivia</option>
+                                <option value="chile">Chile</option>
+                                <option value="colombia">Colombia</option>
+                                <option value="ecuador">Ecuador</option>
+                                <option value="mexico">México</option>
+                                <option value="peru">Perú</option>
+                                <option value="uruguay">Uruguay</option>
+                                <option value="venezuela">Venezuela</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interests">Áreas de Interés</label>
+                            <select id="interests" name="interests" multiple required>
+                                <option value="educacion">Educación</option>
+                                <option value="medio-ambiente">Medio Ambiente</option>
+                                <option value="salud">Salud</option>
+                                <option value="comunidad">Desarrollo Comunitario</option>
+                                <option value="derechos">Derechos Humanos</option>
+                                <option value="tecnologia">Tecnología para el Bien</option>
+                            </select>
+                            <small>Mantén presionado Ctrl (Cmd en Mac) para seleccionar múltiples</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Contraseña</label>
+                            <input type="password" id="password" name="password" required minlength="6">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirmar Contraseña</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6">
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="newsletter" name="newsletter" checked>
+                                Quiero recibir novedades y actualizaciones
+                            </label>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="terms" name="terms" required>
+                                Acepto los términos y condiciones
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Registrarse</button>
+
+                        <p class="form-footer">
+                            ¿Ya tienes cuenta? <a href="login.html">Inicia sesión aquí</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Properties Grid -->
-    <section id="propiedades" class="properties-section">
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
         <div class="container">
-            <h3 class="section-title">Propiedades Destacadas</h3>
-            <div id="propertiesGrid" class="properties-grid">
-                <!-- Properties will be dynamically loaded here -->
+            <div class="section-header">
+                <h2 class="section-title">Contáctanos</h2>
+                <p class="section-subtitle">¿Tienes preguntas? Estamos aquí para ayudarte</p>
             </div>
-            <div id="noResults" class="no-results" style="display: none;">
-                <p>No se encontraron propiedades con los filtros seleccionados.</p>
-            </div>
-        </div>
-    </section>
 
-    <!-- Testimonials -->
-    <section id="testimonios" class="testimonials-section">
-        <div class="container">
-            <h3 class="section-title">Lo Que Dicen Nuestros Clientes</h3>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">"Encontré mi apartamento ideal en menos de una semana. La plataforma es muy fácil de usar y tiene excelentes opciones."</p>
-                    <p class="testimonial-author">- María González</p>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <h3>Email</h3>
+                        <p>info@aiesec.org</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <h3>Teléfono</h3>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🌍</div>
+                        <h3>Redes Sociales</h3>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook">Facebook</a>
+                            <a href="#" aria-label="Instagram">Instagram</a>
+                            <a href="#" aria-label="Twitter">Twitter</a>
+                            <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                        </div>
+                    </div>
                 </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">"Como propietario, pude publicar mi casa y encontré inquilinos confiables rápidamente. Muy recomendado."</p>
-                    <p class="testimonial-author">- Carlos Ramírez</p>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">"La mejor plataforma inmobiliaria que he usado. Información clara, fotos de calidad y proceso transparente."</p>
-                    <p class="testimonial-author">- Ana Martínez</p>
-                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName">Nombre</label>
+                        <input type="text" id="contactName" name="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email</label>
+                        <input type="email" id="contactEmail" name="contactEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Asunto</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                </form>
             </div>
         </div>
     </section>
@@ -107,26 +319,42 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h4>PropiedadesPlus</h4>
-                    <p>Tu portal de confianza para encontrar la propiedad perfecta.</p>
+                    <h3>AIESEC</h3>
+                    <p>Desarrollando líderes que impactan el mundo desde 1948</p>
                 </div>
                 <div class="footer-section">
-                    <h4>Contacto</h4>
-                    <p>📧 info@propiedadesplus.com</p>
-                    <p>📱 +1 (555) 123-4567</p>
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#causes">Causas</a></li>
+                        <li><a href="#events">Eventos</a></li>
+                        <li><a href="#about">Nosotros</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Código de Conducta</a></li>
+                    </ul>
                 </div>
                 <div class="footer-section">
                     <h4>Síguenos</h4>
-                    <p>Facebook | Instagram | Twitter</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">FB</a>
+                        <a href="#" aria-label="Instagram">IG</a>
+                        <a href="#" aria-label="Twitter">TW</a>
+                        <a href="#" aria-label="LinkedIn">LI</a>
+                    </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 PropiedadesPlus. Todos los derechos reservados.</p>
+                <p>&copy; 2025 AIESEC. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="database.js"></script>
     <script src="app.js"></script>
 </body>

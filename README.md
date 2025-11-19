@@ -1,173 +1,224 @@
-# 🏡 PropiedadesPlus - Portal Inmobiliario
+# 🌍 AIESEC - NGO Website for Social Impact
 
-Portal inmobiliario moderno y minimalista donde los propietarios pueden registrar sus propiedades y los usuarios pueden buscar propiedades para venta y alquiler.
+Modern, minimalist NGO website for AIESEC, the world's largest youth-led organization developing leadership through international exchanges and volunteer opportunities.
 
-## ✨ Características
+## ✨ Features
 
-### Para Visitantes
-- 🔍 **Búsqueda Avanzada**: Filtra propiedades por ubicación, tipo, precio y más
-- 🗺️ **Mapa Interactivo**: Explora propiedades en un mapa con marcadores clickeables
-- 🏠 **Detalles Completos**: Galerías de fotos, especificaciones y características
-- 💰 **Calculadora de Hipoteca**: Calcula pagos mensuales automáticamente
-- 📱 **Contacto Directo**: Solicita información directamente al propietario
-- ⭐ **Testimonios**: Lee experiencias de otros usuarios
+### For Visitors
+- 🎯 **Explore Causes**: Browse various social causes organized by category (Education, Environment, Health, Community)
+- 📅 **Upcoming Events**: Discover and register for leadership summits, workshops, hackathons, and volunteering opportunities
+- 🔍 **Filter by Category**: Easily filter causes by area of interest
+- 📊 **Track Progress**: See real-time volunteer participation and progress for each cause
+- 📱 **Responsive Design**: Seamless experience across all devices
+- 🌟 **Beautiful Animations**: Smooth scroll effects, fade-ins, and interactive elements
 
-### Para Propietarios
-- 👤 **Registro y Login**: Sistema de autenticación seguro
-- ➕ **Publicar Propiedades**: Formulario completo para registrar propiedades
-- 📊 **Panel de Control**: Gestiona todas tus propiedades publicadas
-- 🗑️ **Eliminar Propiedades**: Control total sobre tus publicaciones
-- 📍 **Geolocalización**: Agrega ubicación en el mapa para tus propiedades
+### For Volunteers
+- 👤 **User Registration**: Complete registration system with interests and preferences
+- 🤝 **Join Causes**: Register for social causes you're passionate about
+- 🎫 **Event Registration**: Sign up for events with real-time availability tracking
+- 📧 **Contact Form**: Direct communication with AIESEC team
+- 💌 **Newsletter Subscription**: Stay updated with latest opportunities
+- 🔐 **Secure Authentication**: Login system for personalized experience
 
-## 🎨 Diseño
+## 🎨 Design
 
-- **Estilo**: Minimalista y elegante
-- **Colores**: Blanco, gris claro con acentos en azul oscuro y verde
-- **Animaciones**: Transiciones suaves en hover y scroll
-- **Responsivo**: Adaptable a todos los dispositivos
+- **Style**: Minimalist, modern, elegant
+- **Color Scheme**:
+  - Gold (#D4AF37) - Premium accent
+  - Dark Blue (#0A1F44) - Primary
+  - Charcoal (#1A1A1A) - Text
+  - Clean whites and grays for contrast
+- **Typography**: Inter for body, Playfair Display for headings
+- **Animations**: Smooth transitions, scroll effects, parallax hero, counter animations
+- **Responsivo**: Fully responsive design optimized for mobile, tablet, and desktop
 
-## 🚀 Tecnologías
+## 🚀 Technologies
 
-- **HTML5**: Estructura semántica
-- **CSS3**: Diseño moderno con animaciones
-- **JavaScript (Vanilla)**: Funcionalidad interactiva
-- **Leaflet.js**: Mapas interactivos
-- **localStorage**: Base de datos local
+- **HTML5**: Semantic structure with accessibility in mind
+- **CSS3**: Modern design with CSS Grid, Flexbox, custom properties
+- **JavaScript (Vanilla)**: Interactive functionality without frameworks
+- **localStorage**: Client-side data persistence
+- **Google Fonts**: Inter and Playfair Display
 
-## 📦 Estructura del Proyecto
+## 📦 Project Structure
 
 ```
 IA13/
-├── index.html              # Página principal
-├── property-details.html   # Detalles de propiedades
-├── login.html             # Login y registro
-├── owner-dashboard.html   # Panel de propietario
-├── styles.css            # Estilos CSS
-├── app.js                # JavaScript página principal
-├── property-details.js   # JavaScript detalles
-├── auth.js               # Sistema de autenticación
-├── dashboard.js          # JavaScript dashboard
-├── database.js           # Gestión de datos
-└── README.md             # Documentación
+├── index.html              # Main landing page
+├── login.html             # Login and registration
+├── styles.css            # Complete CSS styling
+├── app.js                # Main application logic
+├── auth.js               # Authentication system
+├── database.js           # Data management (localStorage)
+└── README.md             # Documentation
 ```
 
-## 🎯 Uso
+## 🎯 Usage
 
-### Para Usuarios (Buscar Propiedades)
+### For Users (Explore & Join)
 
-1. Abre `index.html` en tu navegador
-2. Usa la barra de búsqueda para filtrar propiedades
-3. Explora el mapa interactivo
-4. Haz clic en una propiedad para ver detalles completos
-5. Usa la calculadora de hipoteca (para ventas)
-6. Solicita información al propietario
+1. Open `index.html` in your browser
+2. Scroll through the homepage to see:
+   - Hero section with animated stats
+   - Social causes you can join
+   - Upcoming events
+   - About AIESEC
+3. Filter causes by category (Education, Environment, Health, Community)
+4. Click "Join Cause" to participate (requires registration)
+5. Register for events to receive updates
 
-### Para Propietarios (Publicar Propiedades)
+### For New Volunteers (Registration)
 
-1. Haz clic en "Publicar Propiedad" en la navegación
-2. Regístrate o inicia sesión
-3. Completa el formulario con los datos de tu propiedad
-4. Agrega imágenes (URLs) y características
-5. Publica y gestiona tus propiedades desde el panel
+1. Click "Registrarse" in the navigation or hero section
+2. Fill out the registration form with:
+   - Personal information (name, email, phone)
+   - Country
+   - Areas of interest
+   - Password
+3. Accept terms and conditions
+4. Submit to create your account
+5. You'll be automatically logged in and can join causes
 
-## 💾 Base de Datos
+## 💾 Database
 
-El proyecto usa **localStorage** para almacenar datos:
-- **users**: Usuarios registrados
-- **properties**: Propiedades publicadas
-- **currentUser**: Sesión actual
+The project uses **localStorage** to store data:
+- **volunteers**: Registered volunteers/users
+- **causes**: Social causes with progress tracking
+- **events**: Upcoming events with registration
+- **registrations**: User registrations for causes/events
+- **contacts**: Contact form submissions
+- **currentUser**: Current session
 
-### Datos de Ejemplo
+### Sample Data
 
-El sistema incluye 6 propiedades de ejemplo:
-- Casa moderna con jardín (Venta)
-- Apartamento céntrico amueblado (Alquiler)
-- Local comercial (Alquiler)
-- Casa de playa (Venta)
-- Departamento con amenidades (Venta)
-- Terreno comercial (Venta)
+The system includes 8 sample causes:
+- Education for All
+- Amazon Reforestation
+- Community Health
+- Youth Leadership Development
+- Clean Water Access
+- Gender Equality
+- Digital Literacy
+- Child Nutrition
 
-## 🔐 Seguridad
+And 6 sample events:
+- Youth Leadership Summit 2025
+- Social Entrepreneurship Workshop
+- Global Volunteering Marathon
+- UN SDGs & Youth Webinar
+- Social Good Hackathon
+- Cultural Exchange Fair
 
-**Nota**: Este es un proyecto de demostración. En producción:
-- Las contraseñas deben estar hasheadas
-- Usar una base de datos real (MySQL, MongoDB, etc.)
-- Implementar validación del lado del servidor
-- Agregar protección CSRF y XSS
-- Usar HTTPS
+## 🔐 Security
+
+**Note**: This is a demonstration project. In production:
+- Passwords should be hashed (bcrypt, argon2)
+- Use a real database (MongoDB, PostgreSQL, MySQL)
+- Implement server-side validation
+- Add CSRF and XSS protection
+- Use HTTPS
+- Implement rate limiting
+- Add email verification
 
 ## 📱 Responsive Design
 
-El sitio es completamente responsivo y se adapta a:
-- 📱 Móviles (< 768px)
-- 💻 Tablets (768px - 1024px)
-- 🖥️ Desktop (> 1024px)
+The site is fully responsive and adapts to:
+- 📱 Mobile (< 480px)
+- 📱 Tablet (481px - 768px)
+- 💻 Desktop (769px - 1024px)
+- 🖥️ Large Desktop (> 1024px)
 
-## 🌟 Características Especiales
+## 🌟 Special Features
 
-1. **Smooth Scrolling**: Navegación suave entre secciones
-2. **Hover Animations**: Efectos visuales en tarjetas
-3. **Custom Scrollbar**: Barra de desplazamiento personalizada
-4. **Loading States**: Animaciones de carga
-5. **Error Handling**: Mensajes de error amigables
-6. **Form Validation**: Validación en tiempo real
+1. **Animated Hero Stats**: Counter animation when scrolling into view
+2. **Parallax Effects**: Smooth parallax scrolling on hero section
+3. **Intersection Observer**: Elements animate into view on scroll
+4. **Progress Bars**: Visual progress tracking for causes and events
+5. **Filter System**: Dynamic cause filtering by category
+6. **Mobile Navigation**: Hamburger menu for mobile devices
+7. **Form Validation**: Real-time validation with helpful error messages
+8. **Success Notifications**: Animated toast notifications
+9. **Smooth Scrolling**: Navigation between sections
+10. **Active Nav Highlighting**: Current section highlighted in navigation
 
-## 🎓 SEO Optimización
+## 🎓 SEO Optimization
 
-- Meta tags descriptivos
-- Keywords relevantes
-- Títulos semánticos
-- Alt text en imágenes
-- URLs amigables
-- Estructura HTML semántica
+- Comprehensive meta tags (description, keywords, author)
+- Open Graph tags for social sharing
+- Semantic HTML5 structure
+- Alt text for all images
+- Proper heading hierarchy (H1, H2, H3)
+- Optimized page titles
+- Mobile-friendly viewport settings
+- Fast loading with minimal dependencies
 
-## 🔧 Personalización
+## 🔧 Customization
 
-### Cambiar Colores
+### Change Colors
 
-Edita las variables CSS en `styles.css`:
+Edit CSS variables in `styles.css`:
 
 ```css
 :root {
-    --primary-color: #2c5f7c;
-    --secondary-color: #3a8fb7;
-    --accent-color: #4a9d8e;
-    /* ... más colores */
+    --primary-gold: #D4AF37;
+    --dark-blue: #0A1F44;
+    --charcoal: #1A1A1A;
+    /* ... more colors */
 }
 ```
 
-### Agregar Más Propiedades de Ejemplo
+### Add More Causes
 
-Edita `database.js` en la función `initSampleData()`.
+Edit `database.js` in the `initSampleCauses()` function.
 
-## 📄 Licencia
+### Add More Events
 
-Este proyecto es de código abierto y está disponible para uso educativo y comercial.
+Edit `database.js` in the `initSampleEvents()` function.
 
-## 👨‍💻 Desarrollo
+## 📄 License
 
-Para desarrollo local:
+This project is open source and available for educational and commercial use.
 
-1. Clona el repositorio
-2. Abre `index.html` en tu navegador
-3. No se requiere servidor, funciona directamente
+## 👨‍💻 Development
 
-## 🤝 Contribuciones
+For local development:
 
-Las contribuciones son bienvenidas. Por favor:
+1. Clone the repository
+2. Open `index.html` in your browser
+3. No server required - works directly in the browser
+4. Use browser DevTools for debugging
+5. Clear localStorage to reset database
 
-1. Fork el proyecto
-2. Crea una rama para tu feature
-3. Commit tus cambios
-4. Push a la rama
-5. Abre un Pull Request
+## 🤝 Contributing
 
-## 📞 Soporte
+Contributions are welcome! Please:
 
-Para preguntas o soporte, contacta a través de:
-- Email: info@propiedadesplus.com
-- Teléfono: +1 (555) 123-4567
+1. Fork the project
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+## 🌐 AIESEC Mission
+
+AIESEC is a global platform for young people to develop their leadership potential through international internships and volunteer experiences. We activate leadership in youth to create positive impact in society.
+
+### Our Values
+- **Activating Leadership**: We strive to be leaders
+- **Demonstrating Integrity**: We are honest and trustworthy
+- **Living Diversity**: We embrace differences
+- **Enjoying Participation**: We find joy in what we do
+- **Acting Sustainably**: We think long-term
+
+## 📞 Contact
+
+For questions or support:
+- Email: info@aiesec.org
+- Phone: +1 (555) 123-4567
+- Social Media: Facebook, Instagram, Twitter, LinkedIn
 
 ---
 
-**Desarrollado con ❤️ para PropiedadesPlus**
+**Developed with passion for social impact** 🌍✨
+
+*Peace and fulfillment of humankind's potential*
